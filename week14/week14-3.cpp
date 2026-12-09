@@ -1,0 +1,15 @@
+// LeetCode 976. Largest Perimeter Triangle
+// week14-3.cpp math 4
+class Solution {
+public:
+    int largestPerimeter(vector<int>& nums) {
+        sort(nums.begin(), nums.end());
+        int N = nums.size();
+        for (int i=N-1; i>=2; i--) {
+            if (nums[i] < nums[i-1] + nums[i-2]) {
+                return nums[i] + nums[i-1] + nums[i-2];
+            }
+        }
+        return 0;
+    }
+};
